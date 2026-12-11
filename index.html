@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Kore Pooja | Bench Sales Professional Portfolio">
+  <title>Kore Pooja | Bench Sales Portfolio</title>
+  <style>
+    :root {
+      --navy: #102456; --blue: #3b39d5; --purple: #7150f4;
+      --pale: #eef2ff; --ink: #17264a; --muted: #53617d; --white: #fff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; color: var(--ink); background: #f8faff; line-height: 1.6; }
+    a { color: inherit; }
+    header { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.96); border-bottom: 1px solid #e4e9f6; }
+    .nav { max-width: 1120px; margin: auto; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .brand { font-size: 1.45rem; font-weight: 800; color: var(--navy); text-decoration: none; white-space: nowrap; }
+    .brand span { color: var(--purple); }
+    nav { display: flex; gap: 20px; flex-wrap: wrap; }
+    nav a { text-decoration: none; font-weight: 600; font-size: .92rem; }
+    nav a:hover { color: var(--purple); }
+    .hero { background: linear-gradient(120deg, #e7edff, #fff 65%, #e8eaff); padding: 78px 24px; }
+    .hero-inner { max-width: 1120px; margin: auto; display: grid; grid-template-columns: 1.2fr .8fr; align-items: center; gap: 44px; }
+    .eyebrow { color: var(--purple); text-transform: uppercase; letter-spacing: 2px; font-weight: 800; font-size: .85rem; }
+    h1 { color: var(--navy); font-size: clamp(2.6rem, 6vw, 4.6rem); line-height: 1.05; margin: 12px 0; }
+    .role { display: inline-block; color: white; background: linear-gradient(90deg, var(--blue), var(--purple)); padding: 7px 18px; border-radius: 10px; font-weight: 700; font-size: 1.2rem; }
+    .hero p { max-width: 650px; font-size: 1.15rem; color: var(--muted); }
+    .buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 25px; }
+    .btn { display: inline-block; padding: 12px 20px; border-radius: 28px; background: var(--purple); color: white; text-decoration: none; font-weight: 700; border: 2px solid var(--purple); }
+    .btn.secondary { background: transparent; color: var(--navy); border-color: #cbd4f2; }
+    .hero-card { background: white; padding: 30px; border-radius: 24px; box-shadow: 0 18px 50px #283b7618; text-align: center; }
+    .monogram { width: 150px; height: 150px; margin: 0 auto 15px; border-radius: 50%; display: grid; place-items: center; color: white; font-size: 3rem; font-weight: 800; background: linear-gradient(135deg, var(--navy), var(--purple)); border: 7px solid #edf0ff; }
+    .hero-card h2 { margin: 0; color: var(--navy); }
+    .hero-card p { font-size: .95rem; margin: 6px 0; }
+    section { max-width: 1120px; margin: auto; padding: 62px 24px; }
+    .section-title { color: var(--navy); font-size: 2rem; margin: 0 0 8px; }
+    .section-sub { color: var(--muted); margin: 0 0 28px; }
+    .about-grid, .contact-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 28px; }
+    .panel, .skill-card, .project, .timeline-item, .edu-card { background: white; border: 1px solid #e3e9f7; border-radius: 16px; padding: 24px; box-shadow: 0 8px 25px #1b2d5c08; }
+    .panel p { margin-top: 0; }
+    .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .stat { background: var(--pale); border-radius: 14px; padding: 18px; text-align: center; }
+    .stat strong { display: block; font-size: 1.7rem; color: var(--blue); }
+    .skills, .projects, .education { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .skill-card h3, .project h3 { margin-top: 0; color: var(--navy); }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag { background: #edf0ff; color: #3036a5; padding: 6px 10px; border-radius: 20px; font-size: .85rem; font-weight: 600; }
+    .project .icon { font-size: 2rem; }
+    .project p, .skill-card p, .edu-card p { color: var(--muted); }
+    .timeline { display: grid; gap: 16px; }
+    .timeline-item { border-left: 4px solid var(--purple); }
+    .timeline-item h3 { margin: 0; color: var(--navy); }
+    .timeline-item .date { color: var(--purple); font-weight: 700; font-size: .9rem; }
+    .education { grid-template-columns: repeat(2, 1fr); }
+    .contact { background: var(--navy); color: white; border-radius: 22px; padding: 34px; }
+    .contact h2 { margin-top: 0; color: white; }
+    .contact a { color: #d9dcff; }
+    .contact-grid { align-items: center; }
+    .contact-details p { margin: 10px 0; overflow-wrap: anywhere; }
+    footer { text-align: center; padding: 25px; color: var(--muted); border-top: 1px solid #e3e9f7; }
+    @media (max-width: 800px) {
+      .nav { align-items: flex-start; flex-direction: column; }
+      nav { gap: 12px; }
+      .hero-inner, .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .skills, .projects { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 540px) {
+      .skills, .projects, .education { grid-template-columns: 1fr; }
+      .hero { padding: 50px 20px; }
+      section { padding: 45px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a class="brand" href="#home"><span>KP</span> Kore Pooja</a>
+      <nav aria-label="Main navigation">
+        <a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a>
+        <a href="#projects">Projects</a><a href="#experience">Experience</a>
+        <a href="#education">Education</a><a href="#certifications">Certifications</a><a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero" id="home">
+      <div class="hero-inner">
+        <div>
+          <div class="eyebrow">Professional Portfolio</div>
+          <h1>Hello, I'm<br>Kore Pooja</h1>
+          <div class="role">Bench Sales Professional</div>
+          <p>Client-focused professional with 5+ years of experience in bench sales, candidate marketing, relationship building, and sales support. Passionate about connecting talent with the right opportunities and building lasting business partnerships.</p>
+          <div class="buttons">
+            <a class="btn" href="#contact">Let's Connect ↗</a>
+            <a class="btn secondary" href="https://www.linkedin.com/in/pooja-kore-227b67443/" target="_blank" rel="noopener">View LinkedIn</a>
+            <a class="btn secondary" href="https://github.com/rosy-spec" target="_blank" rel="noopener noreferrer">View GitHub</a>
+          </div>
+        </div>
+        <aside class="hero-card">
+          <div class="monogram" aria-label="Kore Pooja initials">KP</div>
+          <h2>Kore Pooja</h2>
+          <p>Bench Sales | Client Relations | Business Development</p>
+          <p><strong>5+ Years of Experience</strong></p>
+        </aside>
+      </div>
+    </div>
+
+    <section id="about">
+      <h2 class="section-title">About Me</h2>
+      <p class="section-sub">Building connections. Creating opportunities. Supporting business growth.</p>
+      <div class="about-grid">
+        <div class="panel">
+          <p>I am Kore Pooja, a Bench Sales professional with 5+ years of experience in client engagement, candidate marketing, sales coordination, and business relationship management. I focus on understanding client requirements, presenting qualified talent, following up consistently, and supporting successful placements.</p>
+          <p>My goal is to create strong partnerships through clear communication, organized follow-up, and a results-oriented approach.</p>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong>5+</strong>Years Experience</div>
+          <div class="stat"><strong>Client</strong>Relationship Focus</div>
+          <div class="stat"><strong>Sales</strong>Coordination</div>
+          <div class="stat"><strong>Growth</strong>Mindset</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2 class="section-title">Skills</h2>
+      <p class="section-sub">Professional strengths and tools</p>
+      <div class="skills">
+        <article class="skill-card"><h3>Bench Sales & Recruiting</h3><div class="tags"><span class="tag">Candidate Marketing</span><span class="tag">Resume Submission</span><span class="tag">Requirement Matching</span><span class="tag">Interview Coordination</span></div></article>
+        <article class="skill-card"><h3>Client & Sales</h3><div class="tags"><span class="tag">Client Relationship Management</span><span class="tag">Vendor Communication</span><span class="tag">Sales Negotiation</span><span class="tag">Follow-up</span></div></article>
+        <article class="skill-card"><h3>Tools & Professional</h3><div class="tags"><span class="tag">MS Office</span><span class="tag">CRM Tools</span><span class="tag">Reporting</span><span class="tag">Communication</span><span class="tag">Team Collaboration</span></div></article>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2 class="section-title">Projects & Key Contributions</h2>
+      <p class="section-sub">Examples of portfolio work—edit these to reflect your actual accomplishments.</p>
+      <div class="projects">
+        <article class="project"><div class="icon">🤝</div><h3>Client Engagement</h3><p>Maintained consistent communication with clients and vendors, aligned candidate profiles with open requirements, and supported ongoing business relationships.</p></article>
+        <article class="project"><div class="icon">📈</div><h3>Candidate Marketing</h3><p>Coordinated candidate submissions, tracked responses, and supported interview scheduling and follow-up to improve the recruitment sales workflow.</p></article>
+        <article class="project"><div class="icon">🎯</div><h3>Requirement Coordination</h3><p>Worked with recruiting and sales teams to clarify job requirements, prioritize suitable profiles, and keep stakeholders updated through the process.</p></article>
+      </div>
+    </section>
+
+    <section id="experience">
+      <h2 class="section-title">Experience</h2>
+      <p class="section-sub">5+ years of professional experience</p>
+      <div class="timeline">
+        <article class="timeline-item"><h3>Bench Sales Professional</h3><div class="date">Current / Most Recent Role · Add Company & Dates</div><p>Market consultant profiles to client and vendor requirements, manage submissions and follow-ups, coordinate interviews, and maintain client relationships. Replace this entry with your verified employer, dates, and accomplishments.</p></article>
+        <article class="timeline-item"><h3>Bench Sales / Sales Support</h3><div class="date">Previous Role · Add Company & Dates</div><p>Supported sales activities, candidate marketing, requirement tracking, and communication with recruiting teams and business contacts. Add your actual responsibilities and results here.</p></article>
+      </div>
+    </section>
+
+    <section id="education">
+      <h2 class="section-title">Education</h2>
+      <p class="section-sub">Academic background</p>
+      <div class="education">
+        <article class="edu-card"><h3>B.Tech in Civil Engineering</h3><p>Add your university/college and graduation year.</p></article>
+        <article class="edu-card"><h3>Professional Development</h3><p>Ongoing learning in sales, communication, recruiting workflows, and client relationship management.</p></article>
+      </div>
+    </section>
+
+    <section id="certifications">
+      <h2 class="section-title">Certifications</h2>
+      <p class="section-sub">Relevant credentials</p>
+      <div class="panel"><p>Please add your actual certification names, issuing organizations, and completion dates here. No certifications have been assumed in this template.</p></div>
+    </section>
+
+    <section id="contact">
+      <div class="contact">
+        <div class="contact-grid">
+          <div><h2>Let's Connect</h2><p>Open to professional networking, business opportunities, and new collaborations.</p></div>
+          <div class="contact-details">
+            <p>✉ <a href="mailto:poojakore0936@gmail.com">poojakore0936@gmail.com</a></p>
+            <p>🔗 <a href="https://www.linkedin.com/in/pooja-kore-227b67443/" target="_blank" rel="noopener">linkedin.com/in/pooja-kore-227b67443</a></p>
+            <p>💻 <a href="https://github.com/rosy-spec" target="_blank" rel="noopener noreferrer">github.com/rosy-spec</a></p>
+            <a class="btn" href="https://www.linkedin.com/in/pooja-kore-227b67443/" target="_blank" rel="noopener">Connect on LinkedIn ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>© <span id="year"></span> Kore Pooja · Professional Portfolio</footer>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
